@@ -1,0 +1,35 @@
+{
+  "name": "idiots-database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "dev": "npm run build && npm run db:local && wrangler dev",
+    "db:local": "wrangler d1 migrations apply idiots-database --local",
+    "db:remote": "wrangler d1 migrations apply idiots-database --remote",
+    "check": "astro check && tsc -p worker/tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "images": "node scripts/make-images.mjs",
+    "export": "node scripts/export-research.ts",
+    "deploy": "node --env-file-if-exists=.env scripts/predeploy.mjs && npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.7",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "astro": "^7.5.1",
+    "preact": "^11.3.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  }
+}

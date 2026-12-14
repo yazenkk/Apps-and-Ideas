@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// Change this if the address changes. It must be a mailbox somebody reads.
+const contact = 'hello@theidiotsdatabase.com';
+---
+<Base title="Privacy | The Idiots Database" description="What The Idiots Database stores, what it doesn't, how long it keeps it, and how to have something removed.">
+  <article class="prose">
+    <h1>Privacy, in plain words</h1>
+    <p class="lead">No accounts, no ads, no tracking. We keep answers so we can add them up, and as little else as we can.</p>
+
+    <h2>What we store</h2>
+    <ul>
+      <li><b>For a group:</b> the nickname you typed. We delete it 90 days after the last answer.</li>
+      <li><b>For each answer:</b> the words picked, the order they were shown in, how long it took, the country it came from, the date, and how you know the person if you told us.</li>
+      <li><b>For the newsletter:</b> your email address, if you signed up. It is kept apart from all answers, until you unsubscribe. If you don't confirm, we delete it after 30 days.</li>
+    </ul>
+
+    <h2>What we don't store</h2>
+    <ul>
+      <li>Your IP address. It is used for a moment to block abuse, and never saved with your answers.</li>
+      <li>Your email address when you only have results sent to yourself.</li>
+      <li>Who picked what. Answers are not linked to your name, because we never ask for it.</li>
+    </ul>
+
+    <h2>What we use the answers for</h2>
+    <p>To show your results, and to write reports about everyone's answers combined. Answers without nicknames are kept for those reports. Reports never include names or single answers.</p>
+
+    <h2>Who can see a group</h2>
+    <p>Anyone who has its link. Treat the link as the key. In a very small group, people may be able to work out each other's answers.</p>
+
+    <h2>Is someone rating you?</h2>
+    <p>Use “This is about me, remove it” at the bottom of the group page. Your name disappears straight away and we get a message to delete the group. If you don't have the link, write to us.</p>
+
+    <h2>Deleting your own pages</h2>
+    <p>Open the page in the browser you made it with and choose delete. The answers are deleted with it.</p>
+
+    <h2>What your browser remembers</h2>
+    <p>Your unfinished answers, which groups you have answered, and the keys to the pages you created. This stays on your device. We set no tracking cookies.</p>
+
+    <h2>Companies that help us</h2>
+    <ul>
+      <li><b>Cloudflare</b> hosts the site and the database, and checks that visitors are human. It may keep technical logs.</li>
+      <li><b>Resend</b> delivers our emails, and keeps a record of sent emails for about 30 days.</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>This site is not meant for children under 16.</p>
+
+    <h2>Contact</h2>
+    <p>Write to <a href={`mailto:${contact}`}>{contact}</a> to ask a question, or to have something corrected or deleted.</p>
+  </article>
+</Base>

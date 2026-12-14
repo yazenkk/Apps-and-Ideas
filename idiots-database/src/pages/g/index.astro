@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import GroupApp from '../../components/GroupApp';
+---
+<Base narrow index={false} title="What color are they?" description="Tap the words that fit. Everyone's answers are combined.">
+  <GroupApp client:only="preact"><p slot="fallback" class="loading">Pulling the file…</p></GroupApp>
+</Base>

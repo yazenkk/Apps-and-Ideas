@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const description = 'The Idiots Database is a fan project inspired by Surrounded by Idiots by Thomas Erikson. About the book, the author, the four colors, and where to buy it.';
+---
+<Base
+  title="About the Book: Surrounded by Idiots by Thomas Erikson | The Idiots Database"
+  description={description}
+  schema={{
+    '@type': 'AboutPage',
+    name: 'About The Idiots Database',
+    description,
+    mentions: { '@type': 'Book', name: 'Surrounded by Idiots', author: { '@type': 'Person', name: 'Thomas Erikson' }, sameAs: 'https://us.macmillan.com/books/9781250179944' },
+  }}
+>
+  <article class="prose">
+    <h1>The idea belongs to Thomas Erikson</h1>
+    <p class="lead">This site exists because of one book: <cite>Surrounded by Idiots</cite>. The four colors as he tells them, and the words you tap in our quiz, come from there.</p>
+
+    <h2>The book</h2>
+    <p>Thomas Erikson is a Swedish author and communication expert. His book sorts behavior into four colors, Red, Yellow, Green and Blue, and makes a simple argument: the people who seem impossible mostly just communicate differently from you. Once you can see how, they stop looking like idiots.</p>
+    <p>If you enjoyed the quiz, read the book. It explains far more than we do, including how to adapt to each color, and it is funny.</p>
+    <ul>
+      <li><a href="https://us.macmillan.com/books/9781250179944">Get the book in the US (Macmillan)</a></li>
+      <li><a href="https://www.penguin.co.uk/books/468729/surrounded-by-idiots-by-erikson-thomas/9781785046209">Get the book in the UK (Penguin)</a></li>
+      <li><a href="https://www.surroundedbyidiots.com/en/">Visit Thomas Erikson's official site</a></li>
+      <li><a href="https://surroundedbytest.com/">Take his official color test</a></li>
+    </ul>
+
+    <h2>Where the colors come from</h2>
+    <p>The colors build on a model usually called DISC, which grew out of the work of the American psychologist William Moulton Marston, who published <cite>Emotions of Normal People</cite> in 1928. Many companies have developed their own versions since.</p>
+
+    <h2>What this site is, and isn't</h2>
+    <p>The Idiots Database is an unofficial fan project. It is not affiliated with, endorsed by or paid for by Thomas Erikson, his company or his publishers. The quiz format, the scoring and the descriptions on this site are our own, so blame us for those.</p>
+    <p>It is also not science. Tapping words about a friend is a good way to start a conversation. It is not a validated psychological assessment, and researchers debate how much color and type models can really tell you. Please don't use it for hiring, or for any decision that matters.</p>
+
+    <h2>The big report</h2>
+    <p>When 1,000 people have been rated, we will publish what the anonymous answers show. Are most people really two colors? Do we see ourselves the way our friends do? Reports only ever use combined numbers, never names.</p>
+
+    <h2>The name</h2>
+    <p>Nobody in the database is an idiot. That is the point of the book, and of the joke.</p>
+
+    <div class="cta">
+      <a class="button" href="/rate/">Rate a friend</a>
+      <a class="button quiet" href="/me/">Rate myself</a>
+    </div>
+  </article>
+</Base>

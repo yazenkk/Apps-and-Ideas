@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import SoloResult from '../../components/SoloResult';
+---
+<Base narrow index={false} title="Your color results" description="A private results page on The Idiots Database.">
+  <SoloResult client:only="preact"><p slot="fallback" class="loading">Pulling your file…</p></SoloResult>
+</Base>

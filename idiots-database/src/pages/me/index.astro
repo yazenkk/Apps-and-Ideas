@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import SoloQuiz from '../../components/SoloQuiz';
+---
+<Base narrow title="What Color Am I? Free Surrounded by Idiots Style Quiz | The Idiots Database" description="Pick the words that describe you and find out if you are Red, Yellow, Green or Blue. Anonymous, free, and no email needed to see your results.">
+  <SoloQuiz client:only="preact"><p slot="fallback" class="loading">Shuffling the words…</p></SoloQuiz>
+</Base>

@@ -1,0 +1,12 @@
+# Copy to .dev.vars for local work. Set the real values in production with `wrangler secret put NAME`.
+
+# Cloudflare's public test secret: always passes.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+SITE_URL=http://localhost:8787
+
+# Leave blank locally and emails are printed to the terminal instead of sent.
+RESEND_API_KEY=
+# Where "remove this, it's about me" requests are sent.
+OWNER_EMAIL=
+# Local only. Never set this in production.
+DEV_MODE=true

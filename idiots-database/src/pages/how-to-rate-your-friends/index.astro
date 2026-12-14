@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const title = 'How to Do the Surrounded by Idiots Quiz With Friends';
+const description = 'How to rate a friend\'s personality color as a group: start a private link, let everyone pick words, and compare the result with how your friend sees themselves.';
+---
+<Base title={`${title} (Unofficial) | The Idiots Database`} description={description} schema={{ '@type': 'Article', headline: title, description }}>
+  <article class="prose">
+    <h1>How to rate your friends without losing them</h1>
+    <p class="lead">Most personality quizzes ask what you think of yourself. This one asks everybody else.</p>
+
+    <h2>Start a group</h2>
+    <ol>
+      <li><a href="/rate/">Type a first name or nickname</a>. Pick someone who will find this funny, and ideally tell them.</li>
+      <li>If you are in the same room, let everyone scan the QR code. If not, send the link to the group chat.</li>
+      <li>Everyone taps the words that fit. There are 87, spread over 8 short screens.</li>
+      <li>Once you have answered, you see the combined result, and it keeps updating as others finish.</li>
+    </ol>
+
+    <h2>Let the person rate themselves too</h2>
+    <p>This is the best part. When your friend opens the link, they choose “This is me”. Their answer appears next to everyone else's, so you can all see where the two disagree.</p>
+
+    <h2>How the percentages work</h2>
+    <p>Every person counts the same, whether they tapped 6 words or 60. We work out each person's color percentages first, then take the average.</p>
+
+    <h2>Who can see what</h2>
+    <ul>
+      <li>Only people with the link can open the page. It does not appear in search engines.</li>
+      <li>Nobody is told who picked what. The most-picked words appear only after three people have answered.</li>
+      <li>In a very small group, you may still be able to guess. With two answers, each person can work out the other's.</li>
+      <li>Whoever started the group can delete it. The person being rated can have their name removed with one tap.</li>
+    </ul>
+
+    <h2>Keep it kind</h2>
+    <p>Some of the words are blunt. That is part of the fun among friends, and not fun at all for someone who didn't ask for it. Don't use this to judge job applicants, grade coworkers or pile on anyone.</p>
+
+    <div class="cta">
+      <a class="button" href="/rate/">Rate a friend</a>
+      <a class="button quiet" href="/me/">Rate myself</a>
+    </div>
+  </article>
+</Base>

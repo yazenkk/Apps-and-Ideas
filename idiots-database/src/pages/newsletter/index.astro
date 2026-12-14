@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsletterAction from '../../components/NewsletterAction';
+---
+<Base narrow index={false} title="Newsletter | The Idiots Database" description="Confirm or cancel your newsletter sign-up.">
+  <NewsletterAction client:only="preact" />
+</Base>

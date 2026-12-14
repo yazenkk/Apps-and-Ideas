@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { COLOR_INFO, PAIR_INFO } from '../../data/colors';
+import type { Color } from '../../data/words';
+
+const title = 'Red, Yellow, Green and Blue Personality Combinations';
+const description = 'Most people are a mix. What the six two-color personality (colour) combinations look like, from Red/Yellow to Blue/Green, and which ones are said to be rare.';
+const order: [Color, Color][] = [['red', 'yellow'], ['red', 'blue'], ['yellow', 'green'], ['green', 'blue'], ['yellow', 'blue'], ['red', 'green']];
+---
+<Base title={`${title} | The Idiots Database`} description={description} schema={{ '@type': 'Article', headline: title, description }}>
+  <article class="prose">
+    <h1>Almost nobody is just one color</h1>
+    <p class="lead">In <cite>Surrounded by Idiots</cite>, Thomas Erikson says that about 80 percent of people are a combination of two colors, and only about 5 percent have a single one. The rest have three.</p>
+    <p>These are the six possible pairs, described in our own words.</p>
+    <h2 class="sr-only">The six pairs</h2>
+    <ul class="pairs plain" style="margin-top: 1.5rem">
+      {order.map(([a, b]) => (
+        <li>
+          <div class="chips" aria-hidden="true"><i class={a}></i><i class={b}></i></div>
+          <h2>{COLOR_INFO[a].name} / {COLOR_INFO[b].name}</h2>
+          <p>{PAIR_INFO[[a, b].sort().join('+')]}</p>
+        </li>
+      ))}
+    </ul>
+
+    <h2>Which combinations are rare?</h2>
+    <p>Erikson writes that Yellow/Blue is less common, because the two pull in opposite directions, and that a clear Red/Green is the most unusual of all.</p>
+    <p>We are curious whether that holds up here. When 1,000 people have been rated, we will compare our numbers with the book's and publish the result. Our visitors are not a random sample, so it will be a fun comparison rather than proof.</p>
+
+    <h2>How we decide your colors</h2>
+    <p>Each color is scored by how many of its words were picked, out of all the words it has. The four scores are then turned into percentages. Any color at 25 percent or more makes the headline, so you can end up with one, two or three.</p>
+
+    <div class="cta">
+      <a class="button" href="/rate/">Rate a friend</a>
+      <a class="button quiet" href="/me/">Rate myself</a>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "idiots-database",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+    // Everything else is a static page: free, and not counted against the daily request limit.
+    "run_worker_first": ["/api/*", "/g/*", "/r/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "idiots-database",
+      // Local placeholder. Replace with the real ID printed by `wrangler d1 create idiots-database`.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Per IP address. Generous on purpose: a whole classroom can share one Wi-Fi address.
+  "ratelimits": [
+    { "name": "WRITE_LIMITER", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } },
+    { "name": "READ_LIMITER", "namespace_id": "1002", "simple": { "limit": 3000, "period": 60 } }
+  ],
+  // Daily clean-up: deletes nicknames 90 days after the last response.
+  "triggers": { "crons": ["17 4 * * *"] },
+  "vars": {
+    "SITE_URL": "https://theidiotsdatabase.com",
+    "EMAIL_FROM": "The Idiots Database <results@theidiotsdatabase.com>"
+  },
+  "observability": { "enabled": true }
+}

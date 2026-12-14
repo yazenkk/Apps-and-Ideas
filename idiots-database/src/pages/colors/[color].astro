@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { COLORS, WORDS, type Color } from '../../data/words';
+import { COLOR_INFO } from '../../data/colors';
+import { GUIDES } from '../../data/guides';
+
+export function getStaticPaths() {
+  return COLORS.map((color) => ({ params: { color } }));
+}
+const color = Astro.params.color as Color;
+const { name, tagline } = COLOR_INFO[color];
+const guide = GUIDES[color];
+const others = COLORS.filter((c) => c !== color);
+---
+<Base title={`${guide.title} | The Idiots Database`} description={guide.description} schema={{ '@type': 'Article', headline: guide.title, description: guide.description, isPartOf: { '@type': 'WebSite', name: 'The Idiots Database', url: Astro.site?.href } }}>
+  <article class={`prose ${color}`}>
+    <span class="swatch" aria-hidden="true"></span>
+    <h1>{name}: {tagline.charAt(0).toLowerCase() + tagline.slice(1)}</h1>
+    <p class="lead">{guide.intro}</p>
+
+    <h2>How to spot a {name}</h2>
+    <ul>{guide.spot.map((item) => <li>{item}</li>)}</ul>
+
+    <h2>How to talk to a {name}</h2>
+    <ul>{guide.talk.map((item) => <li>{item}</li>)}</ul>
+
+    <h2>Where it goes wrong</h2>
+    <p>{guide.friction}</p>
+
+    <h2>The {name} words in our quiz</h2>
+    <ul class="word-list plain">{WORDS.filter((w) => w.color === color).map((w) => <li>{w.text}</li>)}</ul>
+    <p>The word list comes from <cite>Surrounded by Idiots</cite> by Thomas Erikson. <a href="/about/">More about the book</a></p>
+
+    <div class="cta">
+      <a class="button" href="/rate/">Rate a friend</a>
+      <a class="button quiet" href="/me/">Rate myself</a>
+    </div>
+
+    <h2>The other colors</h2>
+    <ul>
+      {others.map((c) => <li><a href={`/colors/${c}/`}>{COLOR_INFO[c].name}: {COLOR_INFO[c].tagline.charAt(0).toLowerCase() + COLOR_INFO[c].tagline.slice(1)}</a></li>)}
+      <li><a href="/color-combinations/">What if someone is two colors?</a></li>
+    </ul>
+  </article>
+</Base>

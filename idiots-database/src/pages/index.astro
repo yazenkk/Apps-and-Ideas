@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Counter from '../components/Counter';
+import { ResultCard } from '../components/ResultCard';
+import { COLORS } from '../data/words';
+import { COLOR_INFO } from '../data/colors';
+
+const example = { percents: { red: 54, yellow: 0, green: 46, blue: 0 }, dominant: ['red' as const, 'green' as const] };
+---
+<Base
+  title="Surrounded by Idiots Quiz for Friends (Unofficial) | The Idiots Database"
+  description="Rate a friend together and see what color they are: Red, Yellow, Green or Blue. A free, unofficial group quiz inspired by Thomas Erikson's Surrounded by Idiots."
+  schema={{ '@type': 'WebSite', name: 'The Idiots Database', url: Astro.site?.href, description: 'A free, unofficial group quiz inspired by Surrounded by Idiots by Thomas Erikson.' }}
+>
+  <section class="hero">
+    <div>
+      <h1>Which kind of idiot is your friend?</h1>
+      <p class="lead">Send one link to the group. Everyone taps the words that fit. See what color your friend really is.</p>
+      <div class="actions">
+        <a class="button" href="/rate/">Rate a friend</a>
+        <a class="button quiet" href="/me/">Rate myself</a>
+      </div>
+      <p class="fine">Free, no account, about two minutes.</p>
+    </div>
+    <ResultCard tab="Example: Uncle Jonas" result={example} />
+  </section>
+
+  <section class="section">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Open a file</b> Type a first name or nickname. You get a private link and a QR code.</li>
+      <li><b>Everyone taps words</b> There are 87 of them, from “Kind” to “Needs attention”, in a different order for each person.</li>
+      <li><b>Watch the colors move</b> Results update live as answers come in. Nobody sees who picked what.</li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>Four colors, no winners</h2>
+    <ul class="drawers">
+      {COLORS.map((color) => (
+        <li class={color}><a href={`/colors/${color}/`}><b>{COLOR_INFO[color].name}</b><span>{COLOR_INFO[color].tagline}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section"><Counter client:visible /></section>
+
+  <section class="section credit">
+    <h2>It started with a book</h2>
+    <p>The four colors come from <cite>Surrounded by Idiots</cite> by Thomas Erikson, which argues that the people who drive you mad mostly just work differently from you. This site is a fan project. The thinking is his.</p>
+    <p><a href="/about/">Read about the book, and where to get it</a></p>
+  </section>
+</Base>
