@@ -3,6 +3,9 @@ import { api, ApiError, idFromPath, messageOf, ownerToken, type Result } from '.
 import { HumanCheck } from './HumanCheck';
 import { ResultCard } from './ResultCard';
 
+/** Off until the site has its own domain to send from (see deploy.env). */
+const EMAIL_ON = import.meta.env.PUBLIC_EMAIL !== 'off';
+
 export default function SoloResult() {
   const [id, setId] = useState('');
   const [result, setResult] = useState<Result | null>(null);
@@ -39,7 +42,7 @@ export default function SoloResult() {
         <p>Start a group with your own name in it, then send the link around. Choose “This is me” to see your answer next to theirs.</p>
         <a class="button" href="/rate/">Ask my friends</a>
       </section>
-      <EmailForm id={id} />
+      {EMAIL_ON && <EmailForm id={id} />}
       {ownerToken.get(id) && <div class="page-tools"><button type="button" class="text-button" onClick={remove}>Delete these results</button></div>}
     </>
   );

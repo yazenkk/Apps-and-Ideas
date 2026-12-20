@@ -21,30 +21,36 @@ Emails are printed in the terminal instead of sent. After changing a page, run `
 | `npm run export` | Anonymous CSV and first summary for the report (add `-- --local` for test data) |
 | `npm run deploy` | Puts it live. Refuses if test settings are still in place. |
 
-## Going live
+## The live site
 
-1. **Cloudflare:** create a free account, then run `npx wrangler login`.
-2. **Domain:** buy `theidiotsdatabase.com` in Cloudflare under Domain Registration.
-3. **Database:** run `npx wrangler d1 create idiots-database`, paste the printed ID into `database_id` in `wrangler.jsonc`, then run `npm run db:remote`.
-4. **Bot check:** in Cloudflare, open Turnstile and add a widget for the domain. Put the *site key* in a file called `.env`:
-   ```
-   PUBLIC_TURNSTILE_SITE_KEY=your-site-key
-   ```
-5. **Connect the domain:** add this to `wrangler.jsonc`:
+Test address: https://idiots-database.idiots-database.workers.dev
+
+After changing something, run `npm run deploy` to update it. The live settings are in `deploy.env`.
+
+The test address is hidden from search engines, and email is switched off until there is a domain to send from. Until then, removal requests don't reach you by email. To list them:
+
+```sh
+npx wrangler d1 execute idiots-database --remote --command "SELECT id, created_at FROM sessions WHERE kind = 'group' AND name IS NULL"
+```
+
+Done already: the Cloudflare account, the online database, and the bot check (Turnstile) with its secret.
+
+## Moving to theidiotsdatabase.com
+
+1. **Domain:** buy it in Cloudflare under Domain Registration.
+2. **Connect it:** add this to `wrangler.jsonc`. `workers_dev` keeps links people already shared working.
    ```jsonc
    "routes": [{ "pattern": "theidiotsdatabase.com", "custom_domain": true }],
+   "workers_dev": true,
    ```
-6. **Deploy:** `npm run deploy`
-7. **Secrets:** run each line and paste the value when asked. Nothing can be created on the site until the first one is set.
+3. **Email:** create a Resend account, verify the domain there, then run each line and paste the value when asked.
    ```sh
-   npx wrangler secret put TURNSTILE_SECRET   # the Turnstile *secret* key
-   npx wrangler secret put RESEND_API_KEY     # after verifying the domain at resend.com
+   npx wrangler secret put RESEND_API_KEY
    npx wrangler secret put OWNER_EMAIL        # where removal requests are sent
    ```
-8. **Contact address:** in Cloudflare Email Routing, forward `hello@theidiotsdatabase.com` to your inbox. The privacy page promises that someone reads it.
-9. **Search engines:** add the site to Google Search Console and Bing Webmaster Tools, and submit `https://theidiotsdatabase.com/sitemap-index.xml`.
-
-To try it on phones before buying the domain, skip steps 2 and 5, set `SITE_URL` in `wrangler.jsonc` to your `workers.dev` address, and add that address to the Turnstile widget.
+4. **Contact address:** in Cloudflare Email Routing, forward `hello@theidiotsdatabase.com` to your inbox. The privacy page promises that someone reads it.
+5. **Settings:** in `deploy.env`, set `PUBLIC_SITE_URL=https://theidiotsdatabase.com` and `PUBLIC_EMAIL=on`, then run `npm run deploy`. The bot check already accepts this domain.
+6. **Search engines:** add the site to Google Search Console and Bing Webmaster Tools, and submit `https://theidiotsdatabase.com/sitemap-index.xml`.
 
 ## How it is built
 

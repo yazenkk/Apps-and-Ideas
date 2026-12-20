@@ -15,8 +15,9 @@
     {
       "binding": "DB",
       "database_name": "idiots-database",
-      // Local placeholder. Replace with the real ID printed by `wrangler d1 create idiots-database`.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "f128094f-d3ba-43cb-89ab-d200d16e2bb2",
+      // Names the test database on your own computer. Never used online.
+      "preview_database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }
   ],
@@ -27,8 +28,8 @@
   ],
   // Daily clean-up: deletes nicknames 90 days after the last response.
   "triggers": { "crons": ["17 4 * * *"] },
+  // SITE_URL is added by `npm run deploy`, from deploy.env.
   "vars": {
-    "SITE_URL": "https://theidiotsdatabase.com",
     "EMAIL_FROM": "The Idiots Database <results@theidiotsdatabase.com>"
   },
   "observability": { "enabled": true }

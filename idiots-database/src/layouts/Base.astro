@@ -10,7 +10,9 @@ interface Props {
   narrow?: boolean;
   schema?: Record<string, unknown>;
 }
-const { title, description, index = true, narrow = false, schema } = Astro.props;
+const { title, description, narrow = false, schema } = Astro.props;
+// The free test address stays out of search engines, so it never competes with the real domain.
+const index = (Astro.props.index ?? true) && !Astro.site!.hostname.endsWith('.workers.dev');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/og.png', Astro.site);
 ---
